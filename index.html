@@ -418,6 +418,20 @@
       </div>
     </section>
 
+    <section id="feedback" style="margin: 20px auto 52px; max-width: 840px;">
+      <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center;">
+        <span class="tag" style="margin-bottom:0;" data-i18n="fbTag">FEEDBACK &amp; SEGNALAZIONE BUG</span>
+        <h3 style="font-size:1.18rem; color:#fff;" data-i18n="fbTitle">Aiutami a rendere UAD Fixer perfetto per ogni PC Windows</h3>
+        <p style="color:#d4d4d4; font-size:0.95rem; max-width:680px;" data-i18n="fbDesc">
+          Ogni scheda madre, BIOS e controller Thunderbolt ha le sue particolarità e potrebbe esserci qualche bug imprevisto. Se riscontri un problema o hai un consiglio, fammi il piacere di segnalarmelo: mi aiuterai tantissimo a migliorarlo per tutta la community!
+        </p>
+        <div class="cta-row" style="margin-top:4px;">
+          <a href="https://github.com/171studio-plugininnovation/uad-fixer/issues" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:10px 20px; border-color:var(--cyan); color:var(--cyan);" data-i18n="fbGitBtn">Segnala su GitHub Issues</a>
+          <a href="mailto:vkrealhakiesake@gmail.com?subject=UAD%20Fixer%20Bug%20Report" class="btn-secondary" style="padding:10px 20px;" data-i18n="fbMailBtn">Scrivimi via Email</a>
+        </div>
+      </div>
+    </section>
+
     <section id="faq">
       <h2 class="section-title" data-i18n="faqTitle">Domande Frequenti (FAQ)</h2>
       <div class="faq-list">
@@ -484,6 +498,9 @@
         t1Title: "1. Estrai e Avvia come Admin", t1Desc: "Estrai lo ZIP in una cartella (es. <code>C:\\UAD-Fixer\\</code>), apri <strong>UAD-Fixer.exe</strong> e clicca \"Sì\" al prompt Amministratore di Windows (serve per priorità CPU, Wi-Fi e MMCSS).",
         t2Title: "2. Clicca \"Studio UAD Mode\"", t2Desc: "Prima di aprire la DAW, premi <strong>Studio UAD Mode</strong> (e <strong>Client Shield</strong> se registri a 64 campioni). Se la scheda non aggancia il clock, usa il tasto rosso <strong>Soft-Reset</strong>.",
         t3Title: "3. \"PC Performance Mode\" a fine sessione", t3Desc: "Quando hai finito di fare musica, clicca <strong>PC Performance Mode</strong> (anche dall'icona in barra): sblocca tutti i core, riattiva il Wi-Fi e lascia l'app a 0% CPU.",
+        fbTag: "FEEDBACK & SEGNALAZIONE BUG", fbTitle: "Aiutami a rendere UAD Fixer perfetto per ogni PC Windows",
+        fbDesc: "Ogni scheda madre, BIOS e controller Thunderbolt ha le sue particolarità e potrebbe esserci qualche bug imprevisto. Se riscontri un problema o hai un consiglio, fammi il piacere di segnalarmelo: mi aiuterai tantissimo a migliorarlo per tutta la community!",
+        fbGitBtn: "Segnala su GitHub Issues", fbMailBtn: "Scrivimi via Email",
         faqTitle: "Domande Frequenti (FAQ)",
         q1: "Perché la mia Apollo Thunderbolt gracchia su Windows 11 con Intel 12ª/13ª/14ª Gen?",
         a1: "Lo scheduler di Windows sposta spesso UAMixerEngine e i thread ASIO sugli E-Core a bassa frequenza. UAD Fixer rileva i P-Core reali dal kernel e vi vincola i processi audio mantenendo l'interfaccia fluida.",
@@ -528,6 +545,9 @@
         t1Title: "1. Extract & Run as Admin", t1Desc: "Extract the ZIP into a folder (e.g. <code>C:\\UAD-Fixer\\</code>), launch <strong>UAD-Fixer.exe</strong> and accept the Windows Admin prompt (required for CPU affinity, Wi-Fi, and MMCSS).",
         t2Title: "2. Click \"Studio UAD Mode\"", t2Desc: "Before opening your DAW, click <strong>Studio UAD Mode</strong> (and <strong>Client Shield</strong> for 64-sample tracking). If clock desyncs, hit the red <strong>Soft-Reset</strong> button.",
         t3Title: "3. \"PC Performance Mode\" After Mixing", t3Desc: "When you're done making music, click <strong>PC Performance Mode</strong> (also available from the system tray): unlocks all cores, restores Wi-Fi, and idles at 0% CPU.",
+        fbTag: "FEEDBACK & BUG REPORTS", fbTitle: "Help me make UAD Fixer rock-solid on every Windows rig",
+        fbDesc: "Every motherboard, BIOS, and Thunderbolt controller has its quirks, so there might still be unexpected bugs. If you run into an issue or have an idea, please let me know—it would be a huge help to improve it for everyone!",
+        fbGitBtn: "Report on GitHub Issues", fbMailBtn: "Send Email Feedback",
         faqTitle: "Frequently Asked Questions (FAQ)",
         q1: "Why does my Apollo Thunderbolt crackle on Windows 11 with Intel 12th/13th/14th Gen?",
         a1: "Windows scheduler often moves UAMixerEngine and ASIO threads onto slower E-Cores. UAD Fixer reads your real P-Core topology from the kernel and locks audio processes to P-Cores while keeping the UI smooth.",
@@ -572,6 +592,9 @@
         t1Title: "1. Entpacken & als Admin starten", t1Desc: "Entpacke die ZIP-Datei in einen Ordner (z. B. <code>C:\\UAD-Fixer\\</code>), starte <strong>UAD-Fixer.exe</strong> und bestätige die Windows-Admin-Abfrage.",
         t2Title: "2. \"Studio UAD Mode\" anklicken", t2Desc: "Klicke vor dem Start deiner DAW auf <strong>Studio UAD Mode</strong> (und <strong>Client Shield</strong> für 64 Samples). Bei Clock-Desync hilft der rote <strong>Soft-Reset</strong>-Button.",
         t3Title: "3. Nach der Session: \"PC Performance Mode\"", t3Desc: "Fertig mit der Musik? Ein Klick auf <strong>PC Performance Mode</strong> (auch im System-Tray) gibt alle Kerne & WLAN frei und senkt die App-Last auf 0% CPU.",
+        fbTag: "FEEDBACK & FEHLERMELDUNG", fbTitle: "Hilf mir, UAD Fixer für jeden Windows-PC perfekt zu machen",
+        fbDesc: "Jedes Mainboard, BIOS und jeder Thunderbolt-Controller hat seine Eigenheiten – daher können vereinzelt Bugs auftreten. Wenn du einen Fehler findest oder Ideen hast, sag mir bitte kurz Bescheid, damit ich es für alle verbessern kann!",
+        fbGitBtn: "Auf GitHub Issues melden", fbMailBtn: "Feedback per E-Mail",
         faqTitle: "Häufig gestellte Fragen (FAQ)",
         q1: "Warum knackt meine Apollo Thunderbolt unter Windows 11 mit Intel 12./13./14. Gen?",
         a1: "Der Windows-Scheduler verschiebt UAMixerEngine und ASIO-Threads oft auf langsamere E-Cores. UAD Fixer erkennt echte P-Cores im Kernel und bindet Audio-Prozesse daran.",
