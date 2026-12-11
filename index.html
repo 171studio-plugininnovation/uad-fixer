@@ -30,7 +30,7 @@
         "description": "Dedicated Windows 10/11 Pro Audio optimizer for Universal Audio Apollo Thunderbolt & USB4 interfaces. Isolates P-Cores on Intel Hybrid CPUs, pins single L3 CCD on AMD Ryzen Dual-CCD/X3D, configures MMCSS Pro Audio, and performs 1-click Thunderbolt PnP soft-reset.",
         "offers": {
           "@type": "Offer",
-          "price": "10.00",
+          "price": "0.00",
           "priceCurrency": "EUR"
         }
       },
@@ -222,7 +222,7 @@
         <a href="#how" data-i18n="navCpu">Processori</a>
         <a href="#compat" data-i18n="navCompat">Compatibilità</a>
         <a href="#faq">FAQ</a>
-        <a href="#buy" style="color:var(--cyan);" data-i18n="navBuy">Scarica 10 €</a>
+        <a href="#buy" style="color:var(--cyan);" data-i18n="navBuy">Scarica Gratis</a>
       </nav>
       <div class="lang-switch">
         <button class="lang-btn active" onclick="setLang('it')">IT</button>
@@ -242,7 +242,7 @@
         micro-stuttering e perdita di clock senza modificare il BIOS.
       </p>
       <div class="cta-row">
-        <a href="#buy" class="btn-primary" data-i18n="ctaBuy">Scarica UAD Fixer — 10 € (PayPal)</a>
+        <a href="#buy" class="btn-primary" data-i18n="ctaBuy">Scarica Gratis (Donazione Libera — 3 Mesi)</a>
         <a href="#how" class="btn-secondary" data-i18n="ctaHow">Scopri cosa fa sul tuo PC</a>
       </div>
 
@@ -395,31 +395,27 @@
     </section>
 
     <section id="buy" class="checkout-box">
-      <span class="tag" data-i18n="licenseTag">LICENZA PERPETUA • WINDOWS 10 / 11 (64-BIT)</span>
+      <span class="tag" data-i18n="licenseTag">OFFERTA LANCIO 3 MESI • POI € 14,99 • WINDOWS 10/11 (64-BIT)</span>
       <h2 data-i18n="buyTitle">Scarica UAD Fixer v2.1</h2>
-      <div class="price">€ 10,00</div>
+      <div class="price">
+        <span style="font-size:1.3rem; color:var(--muted); text-decoration:line-through; margin-right:10px;">€ 14,99</span>
+        <span data-i18n="priceFree">Donazione Libera</span>
+      </div>
       <p class="paypal-note" data-i18n="payNote">
-        Pagamento unico sicuro tramite PayPal a <strong>vkrealhakiesake@gmail.com</strong>. Nessun abbonamento.
+        Per i primi 3 mesi il download è <strong>gratuito a donazione libera</strong> (dopo il lancio passerà a € 14,99).
+        Se UAD Fixer ha risolto i tuoi crackling, puoi supportare lo sviluppo su PayPal a <strong>vkrealhakiesake@gmail.com</strong>.
       </p>
-      <a class="btn-primary"
-         href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=vkrealhakiesake%40gmail.com&item_name=UAD+Fixer+v2.1+Windows+Pro+License&amount=10.00&currency_code=EUR"
-         target="_blank" rel="noopener noreferrer"
-         data-i18n="payBtn">
-        Paga 10 € con PayPal
-      </a>
-
-      <div class="unlock-box">
-        <p style="font-size:0.9rem; color:var(--muted);" data-i18n="unlockHint">
-          Dopo il pagamento su PayPal, inserisci l'ID Transazione PayPal (es. 8AB12345CD678901E) per sbloccare il download immediato:
-        </p>
-        <div class="input-row">
-          <input id="txInput" type="text" placeholder="PayPal Transaction ID..." />
-          <button class="btn-secondary" style="padding:10px 18px; cursor:pointer;" onclick="unlockDownload()" data-i18n="unlockBtn">Verifica &amp; Scarica</button>
-        </div>
-        <div id="downloadBox" class="download-ready">
-          <p style="font-weight:700; color:var(--green); margin-bottom:10px;" data-i18n="dlReady">Download sbloccato! Grazie per il supporto.</p>
-          <a href="UAD-Fixer-v2.1-Win64.zip" download class="btn-primary" data-i18n="dlBtn">Scarica UAD-Fixer-v2.1-Win64.zip</a>
-        </div>
+      <div class="cta-row" style="margin-bottom:10px;">
+        <a href="UAD-Fixer-v2.1-Win64.zip" download class="btn-primary" data-i18n="dlBtn">
+          Scarica UAD-Fixer-v2.1-Win64.zip
+        </a>
+        <a class="btn-secondary"
+           style="border-color:var(--green); color:var(--green);"
+           href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=vkrealhakiesake%40gmail.com&item_name=UAD+Fixer+v2.1+Launch+Donation&currency_code=EUR"
+           target="_blank" rel="noopener noreferrer"
+           data-i18n="payBtn">
+          Fai una Donazione su PayPal
+        </a>
       </div>
     </section>
   </main>
@@ -433,11 +429,11 @@
   <script>
     const i18n = {
       it: {
-        navProblem: "Prima / Dopo", navCpu: "Processori", navCompat: "Compatibilità", navBuy: "Scarica 10 €",
+        navProblem: "Prima / Dopo", navCpu: "Processori", navCompat: "Compatibilità", navBuy: "Scarica Gratis",
         pill: "Stanco di crackling, pop, clic e dropouts su Windows?",
         heroTitle: "UAD Fixer: Zero Crackling per Universal Audio Apollo su Windows 10/11",
         heroSub: "Basta installarlo e cliccare una volta sola. UAD Fixer legge la topologia reale del tuo processore (Intel P-Core / E-Core, AMD Ryzen Dual-CCD / X3D) e del controller Thunderbolt/USB4 per eliminare scatti, micro-stuttering e perdita di clock senza modificare il BIOS.",
-        ctaBuy: "Scarica UAD Fixer — 10 € (PayPal)", ctaHow: "Scopri cosa fa sul tuo PC",
+        ctaBuy: "Scarica Gratis (Donazione Libera — 3 Mesi)", ctaHow: "Scopri cosa fa sul tuo PC",
         cmpTitle: "Perché Windows fa gracchiare la tua Apollo (e come risolve UAD Fixer)",
         cmpSub: "Il problema non è la tua scheda audio Universal Audio: è il modo in cui Windows 10/11 gestisce CPU ibride, risparmio energetico PCIe e interruzioni di rete.",
         badTitle: "❌ Windows Standard (Senza UAD Fixer)",
@@ -466,18 +462,18 @@
         a2: "Sì. UAD Fixer rileva automaticamente i complessi L3 (CCD) e isola il flusso audio su un singolo CCD per azzerare i salti Infinity Fabric.",
         q3: "Posso tornare alla modalità normale del PC quando non registro?",
         a3: "Sì, con un clic su \"PC Performance Mode\" tutti i core, il Wi-Fi e le priorità standard di Windows vengono ripristinati istantaneamente.",
-        licenseTag: "LICENZA PERPETUA • WINDOWS 10 / 11 (64-BIT)", buyTitle: "Scarica UAD Fixer v2.1",
-        payNote: "Pagamento unico sicuro tramite PayPal a <strong>vkrealhakiesake@gmail.com</strong>. Nessun abbonamento.",
-        payBtn: "Paga 10 € con PayPal",
-        unlockHint: "Dopo il pagamento su PayPal, inserisci l'ID Transazione PayPal (es. 8AB12345CD678901E) per sbloccare il download immediato:",
-        unlockBtn: "Verifica & Scarica", dlReady: "Download sbloccato! Grazie per il supporto.", dlBtn: "Scarica UAD-Fixer-v2.1-Win64.zip"
+        licenseTag: "OFFERTA LANCIO 3 MESI • POI € 14,99 • WINDOWS 10/11 (64-BIT)", buyTitle: "Scarica UAD Fixer v2.1",
+        priceFree: "Donazione Libera",
+        payNote: "Per i primi 3 mesi il download è <strong>gratuito a donazione libera</strong> (dopo il lancio passerà a € 14,99). Se UAD Fixer ha risolto i tuoi crackling, puoi supportare lo sviluppo su PayPal a <strong>vkrealhakiesake@gmail.com</strong>.",
+        payBtn: "Fai una Donazione su PayPal",
+        dlBtn: "Scarica UAD-Fixer-v2.1-Win64.zip"
       },
       en: {
-        navProblem: "Before / After", navCpu: "Processors", navCompat: "Compatibility", navBuy: "Download €10",
+        navProblem: "Before / After", navCpu: "Processors", navCompat: "Compatibility", navBuy: "Free Download",
         pill: "Tired of crackling, pops, clicks, and dropouts on Windows?",
         heroTitle: "UAD Fixer: Zero Crackling for Universal Audio Apollo on Windows 10/11",
         heroSub: "Just install and click once. UAD Fixer reads your real CPU topology (Intel P-Core / E-Core, AMD Ryzen Dual-CCD / X3D) and Thunderbolt/USB4 controller to eliminate audio glitches, micro-stuttering, and clock desync without touching your BIOS.",
-        ctaBuy: "Download UAD Fixer — €10 (PayPal)", ctaHow: "See what it does on your PC",
+        ctaBuy: "Download Free (Open Donation — 3 Months)", ctaHow: "See what it does on your PC",
         cmpTitle: "Why Windows makes your Apollo crackle (and how UAD Fixer fixes it)",
         cmpSub: "The issue is not your Universal Audio interface—it's how Windows 10/11 handles hybrid CPUs, PCIe power saving, and background interrupts.",
         badTitle: "❌ Stock Windows (Without UAD Fixer)",
@@ -506,18 +502,18 @@
         a2: "Yes. UAD Fixer detects L3 cache complexes (CCDs) and pins audio to a single CCD to eliminate Infinity Fabric cross-die latency.",
         q3: "Can I restore normal PC mode when I finish recording?",
         a3: "Yes, clicking \"PC Performance Mode\" immediately unlocks all CPU cores, restores Wi-Fi scanning, and resets Windows priorities.",
-        licenseTag: "LIFETIME LICENSE • WINDOWS 10 / 11 (64-BIT)", buyTitle: "Get UAD Fixer v2.1",
-        payNote: "One-time secure PayPal payment to <strong>vkrealhakiesake@gmail.com</strong>. No subscription.",
-        payBtn: "Pay €10 with PayPal",
-        unlockHint: "After paying on PayPal, enter your PayPal Transaction ID (e.g. 8AB12345CD678901E) to unlock your instant download:",
-        unlockBtn: "Verify & Download", dlReady: "Download unlocked! Thank you for your support.", dlBtn: "Download UAD-Fixer-v2.1-Win64.zip"
+        licenseTag: "3-MONTH LAUNCH OFFER • THEN € 14.99 • WINDOWS 10/11 (64-BIT)", buyTitle: "Get UAD Fixer v2.1",
+        priceFree: "Open Donation",
+        payNote: "For the first 3 months, download is <strong>free with optional donation</strong> (regular price after launch: € 14.99). If UAD Fixer fixed your crackling, support development via PayPal at <strong>vkrealhakiesake@gmail.com</strong>.",
+        payBtn: "Donate via PayPal",
+        dlBtn: "Download UAD-Fixer-v2.1-Win64.zip"
       },
       de: {
-        navProblem: "Vorher / Nachher", navCpu: "Prozessoren", navCompat: "Kompatibilität", navBuy: "Laden 10 €",
+        navProblem: "Vorher / Nachher", navCpu: "Prozessoren", navCompat: "Kompatibilität", navBuy: "Gratis laden",
         pill: "Genervt von Knacken, Aussetzern und Dropouts unter Windows?",
         heroTitle: "UAD Fixer: Kein Knacken mehr für Universal Audio Apollo unter Windows 10/11",
         heroSub: "Einfach installieren und einmal klicken. UAD Fixer erkennt automatisch die echte CPU-Topologie (Intel P-Core / E-Core, AMD Ryzen Dual-CCD / X3D) sowie den Thunderbolt/USB4-Bus und beseitigt Audio-Glitches ohne BIOS-Eingriffe.",
-        ctaBuy: "UAD Fixer laden — 10 € (PayPal)", ctaHow: "Funktionen ansehen",
+        ctaBuy: "Gratis laden (Freie Spende — 3 Monate)", ctaHow: "Funktionen ansehen",
         cmpTitle: "Warum Windows Ihre Apollo knacken lässt (und wie UAD Fixer hilft)",
         cmpSub: "Das Problem ist nicht Ihr Universal Audio Interface – sondern das Windows-Scheduling bei Hybrid-CPUs, PCIe-Stromsparen und WLAN-Interrupts.",
         badTitle: "❌ Standard-Windows (Ohne UAD Fixer)",
@@ -546,11 +542,11 @@
         a2: "Ja. UAD Fixer erkennt L3-Cache-Komplexe (CCDs) und pinnt Audio auf ein einzelnes CCD.",
         q3: "Kann ich nach der Aufnahme wieder in den normalen PC-Modus wechseln?",
         a3: "Ja, ein Klick auf \"PC Performance Mode\" gibt sofort alle Kerne, WLAN und Standard-Prioritäten wieder frei.",
-        licenseTag: "DAUERLIZENZ • WINDOWS 10 / 11 (64-BIT)", buyTitle: "UAD Fixer v2.1 holen",
-        payNote: "Einmalige sichere PayPal-Zahlung an <strong>vkrealhakiesake@gmail.com</strong>. Kein Abo.",
-        payBtn: "10 € mit PayPal zahlen",
-        unlockHint: "Geben Sie nach der PayPal-Zahlung Ihre PayPal-Transaktions-ID ein (z. B. 8AB12345CD678901E), um den Download freizuschalten:",
-        unlockBtn: "Prüfen & Laden", dlReady: "Download freigeschaltet! Vielen Dank.", dlBtn: "UAD-Fixer-v2.1-Win64.zip herunterladen"
+        licenseTag: "3-MONATE-LAUNCH • DANACH € 14,99 • WINDOWS 10/11 (64-BIT)", buyTitle: "UAD Fixer v2.1 laden",
+        priceFree: "Freie Spende",
+        payNote: "In den ersten 3 Monaten ist der Download <strong>kostenlos auf Spendenbasis</strong> (danach € 14,99). Wenn UAD Fixer Ihr Knacken behoben hat, unterstützen Sie uns per PayPal an <strong>vkrealhakiesake@gmail.com</strong>.",
+        payBtn: "Per PayPal spenden",
+        dlBtn: "UAD-Fixer-v2.1-Win64.zip herunterladen"
       }
     };
 
@@ -564,15 +560,6 @@
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.textContent.trim().toLowerCase() === lang);
       });
-    }
-
-    function unlockDownload() {
-      const tx = document.getElementById("txInput").value.trim();
-      if (tx.length < 10 || !/^[A-Za-z0-9_-]+$/.test(tx)) {
-        alert("Inserisci un ID Transazione PayPal valido (minimo 10 caratteri alfanumerici).");
-        return;
-      }
-      document.getElementById("downloadBox").style.display = "block";
     }
   </script>
 </body>
