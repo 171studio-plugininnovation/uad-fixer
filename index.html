@@ -207,6 +207,36 @@
     summary { font-weight: 700; cursor: pointer; color: #fff; }
     details p { margin-top: 10px; color: var(--muted); font-size: 0.95rem; }
 
+    /* Reviews Section */
+    .reviews-wrap { max-width: 840px; margin: 20px auto 64px; }
+    .review-form {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .review-form input, .review-form textarea {
+      width: 100%; background: #0a0a0a; border: 1px solid #2e2e2e; color: var(--text);
+      padding: 12px 14px; border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+    }
+    .review-form input:focus, .review-form textarea:focus { outline: none; border-color: var(--cyan); }
+    .star-picker { display: flex; align-items: center; gap: 8px; }
+    .star-btn {
+      background: transparent; border: none; font-size: 1.7rem; cursor: pointer;
+      color: #404040; transition: transform 0.1s ease, color 0.15s ease; padding: 0 2px;
+    }
+    .star-btn.active { color: var(--gold-bright); }
+    .star-btn:hover { transform: scale(1.15); }
+    .review-list { display: flex; flex-direction: column; gap: 12px; }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px;
+    }
+    .review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .review-author { font-weight: 700; color: #fff; }
+    .review-stars { color: var(--gold-bright); letter-spacing: 2px; font-size: 1.05rem; }
+    .review-text { color: #d4d4d4; font-size: 0.95rem; }
+    .review-date { color: #737373; font-size: 0.78rem; margin-top: 6px; }
+
     .checkout-box {
       max-width: 680px; margin: 40px auto 80px;
       background: linear-gradient(180deg, #171717 0%, #0a0a0a 100%);
@@ -439,6 +469,32 @@
       </div>
     </section>
 
+    <section id="reviews" class="reviews-wrap">
+      <h2 class="section-title" data-i18n="revTitle">Recensioni degli Utenti</h2>
+      <p class="section-sub" data-i18n="revSub">Hai provato UAD Fixer sul tuo PC? Lascia la tua recensione con nome, cognome e valutazione da 1 a 5 stelle.</p>
+      <form class="review-form" onsubmit="submitReview(event)">
+        <div class="form-row">
+          <input id="revFirst" type="text" required placeholder="Nome *" data-i18n-ph="phFirst" />
+          <input id="revLast" type="text" required placeholder="Cognome *" data-i18n-ph="phLast" />
+        </div>
+        <div class="star-picker">
+          <span style="color:var(--muted); font-size:0.9rem; font-weight:600;" data-i18n="revRating">Valutazione:</span>
+          <button type="button" class="star-btn active" onclick="setStars(1)">★</button>
+          <button type="button" class="star-btn active" onclick="setStars(2)">★</button>
+          <button type="button" class="star-btn active" onclick="setStars(3)">★</button>
+          <button type="button" class="star-btn active" onclick="setStars(4)">★</button>
+          <button type="button" class="star-btn active" onclick="setStars(5)">★</button>
+          <span id="starLabel" style="color:var(--gold-bright); font-weight:700; font-size:0.9rem; margin-left:6px;">5 / 5</span>
+        </div>
+        <textarea id="revText" rows="3" required placeholder="Scrivi la tua recensione (es. CPU, scheda madre, Apollo, risultato)..." data-i18n-ph="phText"></textarea>
+        <div class="cta-row" style="justify-content:flex-start;">
+          <button type="submit" class="btn-primary" style="padding:12px 24px; font-size:0.98rem;" data-i18n="revSubmit">Pubblica Recensione</button>
+        </div>
+        <p id="revNotice" style="display:none; color:var(--green); font-size:0.9rem; font-weight:600;"></p>
+      </form>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
     <section id="faq">
       <h2 class="section-title" data-i18n="faqTitle">Domande Frequenti (FAQ)</h2>
       <div class="faq-list">
@@ -510,6 +566,10 @@
         fbGitBtn: "Segnala su GitHub Issues", fbMailBtn: "Scrivimi via Email",
         igIgorBtn: "Segui Il Pastore Igor su Instagram", igStudioBtn: "Segui 171 Studio su Instagram",
         faqTitle: "Domande Frequenti (FAQ)",
+        revTitle: "Recensioni degli Utenti", revSub: "Hai provato UAD Fixer sul tuo PC? Lascia la tua recensione con nome, cognome e valutazione da 1 a 5 stelle.",
+        revRating: "Valutazione:", revSubmit: "Pubblica Recensione",
+        phFirst: "Nome *", phLast: "Cognome *", phText: "Scrivi la tua recensione (es. CPU, scheda madre, Apollo, risultato)...",
+        revThanks: "Recensione salvata! Clicca qui per inviarla anche a 171 Studio:", revSendLink: "Invia a 171 Studio (GitHub)",
         q1: "Perché la mia Apollo Thunderbolt gracchia su Windows 11 con Intel 12ª/13ª/14ª Gen?",
         a1: "Lo scheduler di Windows sposta spesso UAMixerEngine e i thread ASIO sugli E-Core a bassa frequenza. UAD Fixer rileva i P-Core reali dal kernel e vi vincola i processi audio mantenendo l'interfaccia fluida.",
         q2: "Funziona anche su schede madri AMD Ryzen (7900X, 7950X, 9950X, X3D) e controller USB4?",
@@ -558,6 +618,10 @@
         fbGitBtn: "Report on GitHub Issues", fbMailBtn: "Send Email Feedback",
         igIgorBtn: "Follow Il Pastore Igor on Instagram", igStudioBtn: "Follow 171 Studio on Instagram",
         faqTitle: "Frequently Asked Questions (FAQ)",
+        revTitle: "User Reviews", revSub: "Tried UAD Fixer on your PC? Leave your review with first name, last name, and a 1 to 5 star rating.",
+        revRating: "Rating:", revSubmit: "Submit Review",
+        phFirst: "First Name *", phLast: "Last Name *", phText: "Write your review (e.g. CPU, motherboard, Apollo model, result)...",
+        revThanks: "Review saved! Click here to also send it to 171 Studio:", revSendLink: "Send to 171 Studio (GitHub)",
         q1: "Why does my Apollo Thunderbolt crackle on Windows 11 with Intel 12th/13th/14th Gen?",
         a1: "Windows scheduler often moves UAMixerEngine and ASIO threads onto slower E-Cores. UAD Fixer reads your real P-Core topology from the kernel and locks audio processes to P-Cores while keeping the UI smooth.",
         q2: "Does it work on AMD Ryzen Dual-CCD (7900X, 7950X, 9950X, X3D) and USB4 controllers?",
@@ -606,6 +670,10 @@
         fbGitBtn: "Auf GitHub Issues melden", fbMailBtn: "Feedback per E-Mail",
         igIgorBtn: "Il Pastore Igor auf Instagram folgen", igStudioBtn: "171 Studio auf Instagram folgen",
         faqTitle: "Häufig gestellte Fragen (FAQ)",
+        revTitle: "Nutzerbewertungen", revSub: "Hast du UAD Fixer getestet? Hinterlasse eine Bewertung mit Vorname, Nachname und 1 bis 5 Sternen.",
+        revRating: "Bewertung:", revSubmit: "Bewertung absenden",
+        phFirst: "Vorname *", phLast: "Nachname *", phText: "Schreibe deine Bewertung (z. B. CPU, Mainboard, Apollo, Ergebnis)...",
+        revThanks: "Bewertung gespeichert! Klicke hier, um sie an 171 Studio zu senden:", revSendLink: "An 171 Studio senden (GitHub)",
         q1: "Warum knackt meine Apollo Thunderbolt unter Windows 11 mit Intel 12./13./14. Gen?",
         a1: "Der Windows-Scheduler verschiebt UAMixerEngine und ASIO-Threads oft auf langsamere E-Cores. UAD Fixer erkennt echte P-Cores im Kernel und bindet Audio-Prozesse daran.",
         q2: "Funktioniert es auch mit AMD Ryzen Dual-CCD (7900X, 7950X, 9950X, X3D) und USB4?",
@@ -656,6 +724,10 @@
         fbGitBtn: "Reportar en GitHub Issues", fbMailBtn: "Enviar Email",
         igIgorBtn: "Seguir a Il Pastore Igor su Instagram", igStudioBtn: "Seguir a 171 Studio en Instagram",
         faqTitle: "Preguntas Frecuentes (FAQ)",
+        revTitle: "Reseñas de Usuarios", revSub: "¿Probaste UAD Fixer en tu PC? Deja tu reseña con nombre, apellido y de 1 a 5 estrellas.",
+        revRating: "Valoración:", revSubmit: "Publicar Reseña",
+        phFirst: "Nombre *", phLast: "Apellido *", phText: "Escribe tu reseña (ej. CPU, placa base, Apollo, resultado)...",
+        revThanks: "¡Reseña guardada! Haz clic aquí para enviarla también a 171 Studio:", revSendLink: "Enviar a 171 Studio (GitHub)",
         q1: "¿Por qué mi Apollo Thunderbolt cruje en Windows 11 con Intel Gen 12/13/14?",
         a1: "El planificador de Windows suele mover UAMixerEngine y los hilos ASIO a E-Cores lentos. UAD Fixer lee los P-Cores reales desde el kernel y fija los procesos de audio ahí.",
         q2: "¿Funciona también en AMD Ryzen Dual-CCD (7900X, 7950X, 9950X, X3D) y USB4?",
@@ -701,6 +773,10 @@
         fbGitBtn: "Сообщить в GitHub Issues", fbMailBtn: "Написать на Email",
         igIgorBtn: "Подписаться на Il Pastore Igor в Instagram", igStudioBtn: "Подписаться на 171 Studio в Instagram",
         faqTitle: "Частые вопросы (FAQ)",
+        revTitle: "Отзывы пользователей", revSub: "Попробовали UAD Fixer на своём ПК? Оставьте отзыв: имя, фамилия и оценка от 1 до 5 звёзд.",
+        revRating: "Оценка:", revSubmit: "Опубликовать отзыв",
+        phFirst: "Имя *", phLast: "Фамилия *", phText: "Напишите ваш отзыв (процессор, плата, модель Apollo, результат)...",
+        revThanks: "Отзыв сохранён! Нажмите здесь, чтобы отправить его в 171 Studio:", revSendLink: "Отправить в 171 Studio (GitHub)",
         q1: "Почему Apollo Thunderbolt трещит в Windows 11 на Intel 12/13/14 поколения?",
         a1: "Планировщик Windows переносит UAMixerEngine и ASIO-потоки на медленные E-ядра. UAD Fixer определяет реальные P-ядра через ядро ОС и привязывает звук к ним.",
         q2: "Работает ли на AMD Ryzen Dual-CCD (7900X, 7950X, 9950X, X3D) и USB4?",
@@ -746,6 +822,10 @@
         fbGitBtn: "在 GitHub Issues 提交", fbMailBtn: "发送电子邮件",
         igIgorBtn: "在 Instagram 关注 Il Pastore Igor", igStudioBtn: "在 Instagram 关注 171 Studio",
         faqTitle: "常见问题 (FAQ)",
+        revTitle: "用户评价", revSub: "在您的电脑上试用过 UAD Fixer 吗？欢迎留下您的姓名、1 至 5 星评分和真实评价。",
+        revRating: "评分：", revSubmit: "提交评价",
+        phFirst: "名字 *", phLast: "姓氏 *", phText: "写下您的评价（例如 CPU、主板、Apollo 型号及效果）...",
+        revThanks: "评价已保存！点击此处同步发送给 171 Studio：", revSendLink: "发送给 171 Studio (GitHub)",
         q1: "为什么我的 Apollo 雷电声卡在 Intel 12/13/14 代 Windows 11 上会爆音？",
         a1: "Windows 调度器常把 UAMixerEngine 和 ASIO 线程放到较慢的能效核（E-Core）。UAD Fixer 从内核读取真实 P-Core 并将音频进程锁定在性能核上。",
         q2: "支持 AMD Ryzen 双 CCD（7900X、7950X、9950X、X3D）和 USB4 吗？",
@@ -755,17 +835,81 @@
       }
     };
 
+    let currentLang = "it";
+    let selectedStars = 5;
+
     function setLang(lang) {
+      currentLang = lang;
       const dict = i18n[lang] || i18n.it;
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.innerHTML = dict[key];
       });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (dict[key]) el.placeholder = dict[key];
+      });
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.textContent.trim().toLowerCase() === lang);
       });
     }
+
+    function setStars(n) {
+      selectedStars = n;
+      document.querySelectorAll(".star-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx < n);
+      });
+      document.getElementById("starLabel").textContent = n + " / 5";
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderReviews() {
+      const list = JSON.parse(localStorage.getItem("uad_fixer_reviews") || "[]");
+      const container = document.getElementById("reviewList");
+      if (!list.length) { container.innerHTML = ""; return; }
+      container.innerHTML = list.map(r => `
+        <article class="review-card">
+          <div class="review-head">
+            <span class="review-author">${escapeHtml(r.first)} ${escapeHtml(r.last)}</span>
+            <span class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}</span>
+          </div>
+          <p class="review-text">${escapeHtml(r.text)}</p>
+          <div class="review-date">${escapeHtml(r.date)}</div>
+        </article>
+      `).join("");
+    }
+
+    function submitReview(e) {
+      e.preventDefault();
+      const first = document.getElementById("revFirst").value.trim();
+      const last = document.getElementById("revLast").value.trim();
+      const text = document.getElementById("revText").value.trim();
+      if (!first || !last || !text) return;
+
+      const list = JSON.parse(localStorage.getItem("uad_fixer_reviews") || "[]");
+      list.unshift({ first, last, stars: selectedStars, text, date: new Date().toLocaleDateString() });
+      localStorage.setItem("uad_fixer_reviews", JSON.stringify(list));
+      renderReviews();
+
+      const dict = i18n[currentLang] || i18n.it;
+      const issueTitle = encodeURIComponent(`Review ${selectedStars}/5 - ${first} ${last}`);
+      const issueBody = encodeURIComponent(`**Author:** ${first} ${last}\n**Rating:** ${selectedStars}/5\n\n${text}`);
+      const ghUrl = `https://github.com/171studio-plugininnovation/uad-fixer/issues/new?title=${issueTitle}&body=${issueBody}`;
+      const notice = document.getElementById("revNotice");
+      notice.innerHTML = `${dict.revThanks} <a href="${ghUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan); text-decoration:underline;">${dict.revSendLink}</a>`;
+      notice.style.display = "block";
+
+      document.getElementById("revFirst").value = "";
+      document.getElementById("revLast").value = "";
+      document.getElementById("revText").value = "";
+      setStars(5);
+    }
+
+    renderReviews();
   </script>
 </body>
 </html>
